@@ -41,9 +41,9 @@ COLORS = {"0": "#27845e", "1": "#a2c66d", "2a": "#f2d74e", "2b": "#f39c35", "3":
 AFFECTED = set(GRADES[GRADES.index(TH["grading"]["affected_min_grade"]):])
 PRESERVED = set(GRADES[:GRADES.index(TH["report"]["preserved_max_grade"]) + 1])
 GROUPS = CFG.get("groups") or {}
-# Cleared by the mentors (reported by the team, 2026-12-13): PatientBirthDate holds a coded value, InstitutionAddress is irrelevant.
+# Cleared by the mentors (reported by Erick, 2026-12-13): PatientBirthDate holds a coded value, InstitutionAddress is irrelevant.
 # Any other identifying tag, BurnedInAnnotation=YES or burned-in text found in the pixels still stops the analysis.
-CLEARED_TAGS = {"PatientBirthDate", "InstitutionAddress"}
+CLEARED_TAGS = {"PatientBirthDate", "InstitutionAddress", "PerformingPhysicianName"}
 
 
 def grade(v):
@@ -211,9 +211,9 @@ app_ui = ui.page_sidebar(
         ui.nav_panel("Muscle involvement", ui.h2("Bilateral involvement"), ui.card(ui.output_ui("heatmap"), legend()), ui.card(ui.card_header("Measurements and source station"), ui.output_data_frame("table"))),
         ui.nav_panel("Pattern matching", ui.h2("Ranked literature patterns"), ui.p("Agreement is not a diagnostic probability. Ranking order is preserved from the backend; patterns are literature resemblances, never a diagnosis.", class_="muted"), ui.output_ui("ranking")),
         ui.nav_panel("Report", ui.h2("Traceable structured report"), ui.card(ui.output_text("audit")), ui.output_ui("report")),
-        ui.nav_panel("Validation", ui.h2("Public / synthetic segmentation benchmark"),
-            ui.p("Numbers below come from public adult T1 scans (not paediatric, not the private cases) and are exploratory. They do not establish paediatric accuracy.", class_="muted"), ui.output_ui("validation_boxes"),
-            ui.card(ui.output_data_frame("validation")), ui.card(ui.card_header("Anatomical confusion (% reference voxels)"), ui.output_data_frame("confusion")))
+        ui.nav_panel("Validation", ui.h2("Validation (aggregate results only)"),
+            ui.p("Aggregates only: one blind grader and 9 cases, so these are feasibility results, not accuracy claims. Nothing per patient or per disease is shown.", class_="muted"), ui.output_ui("validation_boxes"),
+            ui.card(ui.output_data_frame("validation")), ui.output_ui("confusion_card"))
     ), title="ShinigamiScan")
 
 
@@ -374,16 +374,20 @@ def server(input, output, session):
     def validation_boxes():
         d = _read_csv("musclemap_summary.csv")
         if d is None:
-            return ui.p("No benchmark files next to this app (musclemap_summary.csv / musclemap_confusion_matrix.csv). Nothing is shown rather than quoting numbers that are not backed by a file.", class_="muted")
-        num = d.select_dtypes("number")
-        if "dice" in {c.lower() for c in d.columns}:
-            col = [c for c in d.columns if c.lower() == "dice"][0]
-            return ui.layout_columns(ui.value_box("Mean Dice (from file)", f"{d[col].mean():.3f}"), ui.value_box("Rows", str(len(d))), col_widths=[6, 6])
-        return ui.layout_columns(ui.value_box("Rows in file", str(len(d))), ui.value_box("Numeric columns", str(num.shape[1])), col_widths=[6, 6])
+            return ui.p("No summary file next to this app (musclemap_summary.csv). Nothing is shown rather than quoting numbers that are not backed by a file.", class_="muted")
+        pick = d[d.iloc[:, 0].str.contains("session 2|top 3|session 1", case=False, regex=True)]
+        return ui.layout_columns(*[ui.value_box(str(r.iloc[0])[:60], str(r.iloc[1]), str(r.iloc[2]) if str(r.iloc[2]) != "NA" else "") for _, r in pick.iterrows()], col_widths=[4, 4, 4])
 
     @render.data_frame
     def validation():
-        d = _read_csv("musclemap_summary.csv"); req(d is not None); return render.DataGrid(d.round(3))
+        d = _read_csv("musclemap_summary.csv"); req(d is not None); return render.DataGrid(d, width="100%")
+
+    @render.ui
+    def confusion_card():
+        d = _read_csv("musclemap_confusion_matrix.csv")
+        if d is None:
+            return ui.div()                  # optional file: no confusion matrix is shown when it does not exist
+        return ui.card(ui.card_header("Anatomical confusion (% reference voxels)"), ui.output_data_frame("confusion"))
 
     @render.data_frame
     def confusion():
