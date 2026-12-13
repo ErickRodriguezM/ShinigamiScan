@@ -1,0 +1,112 @@
+# DMD: generated 2026-12-11 from public literature; edit freely. 1 = affected, 0 = relatively spared,
+# omitted = not reported / conflicting. prov E = read in the cited source, I = inferred (excluded from matching by default).
+disease: DMD
+gene: DMD
+cohort_age: {group: paediatric, detail: "Polavarapu 2016: 50 boys, mean age 7.6 y (range 4-15)", prov: E}   # which age group the source MRI cohorts come from
+notes: 'Ported from docs/handoff/04 section 2.1 (abstract-level [E]; not re-checked against the mentor PDFs). Compartment statements expanded to muscles by anatomy are prov I (group NAMES that list their
+  members, e.g. quadriceps, stay E) (quadriceps -> rectus femoris + 3 vasti; superficial posterior -> gastrocnemii + soleus; lateral -> peroneus; deep posterior -> tibialis posterior + FDL; anterior ->
+  TA + EDL). Semimembranosus OMITTED: spared in Polavarapu (4-15 y) but affected from 5-6 y in Li (age effect), and the reference-sheet DMD semitendinosus/semimembranosus row is unresolved. Li 2015 also
+  puts quadriceps onset at 5-6 y, so very young children may not show it. Temporal order is not a static vector.'
+age_bands:
+  all:
+    cells:
+      gluteus_maximus:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: moderate to severe
+      rectus_femoris:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: moderate to severe
+      vastus_lateralis:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: moderate to severe
+      vastus_medialis:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: moderate to severe
+      vastus_intermedius:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: moderate to severe
+      gluteus_medius:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: severe
+      gluteus_minimus:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: severe
+      adductor_magnus:
+        value: 1
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: severe
+      gastrocnemius_medial:
+        value: 1
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (superficial posterior, lateral); expansion to single muscles is inference
+      gastrocnemius_lateral:
+        value: 1
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (superficial posterior, lateral); expansion to single muscles is inference
+      soleus:
+        value: 1
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (superficial posterior, lateral); expansion to single muscles is inference
+      peroneus:
+        value: 1
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (superficial posterior, lateral); expansion to single muscles is inference
+      gracilis:
+        value: 0
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract; Li 2015 Neuromuscul Disord (DMD n=171), PubMed abstract
+        note: total sparing (Polavarapu); unaffected until ~7 y (Li)
+      sartorius:
+        value: 0
+        prov: E
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract; Li 2015 Neuromuscul Disord (DMD n=171), PubMed abstract
+        note: total sparing (Polavarapu); unaffected until ~7 y (Li)
+      tibialis_posterior:
+        value: 0
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (deep posterior, anterior); expansion to single muscles is inference
+      flexor_digitorum_longus:
+        value: 0
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (deep posterior, anterior); expansion to single muscles is inference
+      tibialis_anterior:
+        value: 0
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (deep posterior, anterior); expansion to single muscles is inference
+      extensor_digitorum_longus:
+        value: 0
+        prov: I
+        source: Polavarapu 2016 Neuromuscul Disord (DMD n=50, 4-15 y), PubMed abstract
+        note: source states COMPARTMENTS (deep posterior, anterior); expansion to single muscles is inference
+  age_lt7:
+    age_years:
+    - 0
+    - 7
+    cells:
+      adductor_longus:
+        value: 0
+        prov: E
+        source: Li 2015 Neuromuscul Disord (DMD n=171), PubMed abstract
+        note: adductor longus apparently unaffected until about 7 y
