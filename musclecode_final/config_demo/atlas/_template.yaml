@@ -1,8 +1,0 @@
-# One file per disease. Cells: 1 = affected, 0 = relatively spared, omit/null = not reported.
-# Every cell needs a source and provenance: E = read directly from a source, I = inferred.
-disease: EXAMPLE
-gene: null
-age_bands:                  # optional overlays, e.g. child vs adult stage
-  all:
-    cells:
-      example_muscle: {value: 1, prov: E, source: "Author Year, Table X", note: ""}
