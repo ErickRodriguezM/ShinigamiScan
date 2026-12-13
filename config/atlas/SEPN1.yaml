@@ -1,0 +1,46 @@
+# SEPN1: generated 2026-12-11 from public literature; edit freely. 1 = affected, 0 = relatively spared,
+# omitted = not reported / conflicting. prov E = read in the cited source, I = inferred (excluded from matching by default).
+disease: SEPN1
+gene: SELENON
+cohort_age: {group: mixed, detail: "Mercuri 2002: children and adults in one MRI series; split not verified", prov: I}   # which age group the source MRI cohorts come from
+notes: 'Ported from docs/handoff/04 section 2.4. ''Adductors'' is lumped in the abstract; applied to adductor magnus AND longus (group-name rule; the digest matrix had longus blank). ''Biceps femoris''
+  unsplit -> both heads. Axial involvement (paraspinal, neck) is [I] in the digest and not ported. RYR1 and SEPN1 share rectus femoris/gracilis sparing and sartorius/adductor involvement; thigh-only vectors
+  separate them poorly. Discriminator vs LMNA: semimembranosus atrophy (Gomez-Andres 2016).'
+age_bands:
+  all:
+    cells:
+      adductor_magnus:
+        value: 1
+        prov: E
+        source: Mercuri 2002 Neuromuscul Disord (SEPN1 n=6), PubMed abstract
+        note: '''adductors'' is a group name: applied to its canonical members (brevis not in the muscle list)'
+      adductor_longus:
+        value: 1
+        prov: E
+        source: Mercuri 2002 Neuromuscul Disord (SEPN1 n=6), PubMed abstract
+        note: '''adductors'' is a group name: applied to its canonical members (brevis not in the muscle list)'
+      sartorius:
+        value: 1
+        prov: E
+        source: Mercuri 2002 Neuromuscul Disord (SEPN1 n=6), PubMed abstract
+        note: ''
+      biceps_femoris_long:
+        value: 1
+        prov: E
+        source: Mercuri 2002 Neuromuscul Disord (SEPN1 n=6), PubMed abstract
+        note: ''
+      biceps_femoris_short:
+        value: 1
+        prov: E
+        source: Mercuri 2002 Neuromuscul Disord (SEPN1 n=6), PubMed abstract
+        note: ''
+      rectus_femoris:
+        value: 0
+        prov: E
+        source: Mercuri 2002 Neuromuscul Disord (SEPN1 n=6), PubMed abstract
+        note: ''
+      gracilis:
+        value: 0
+        prov: E
+        source: Mercuri 2002 Neuromuscul Disord (SEPN1 n=6), PubMed abstract
+        note: ''

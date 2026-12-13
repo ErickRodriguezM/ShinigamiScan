@@ -1,0 +1,89 @@
+# TTN: generated 2026-12-11 from public literature; edit freely. 1 = affected, 0 = relatively spared,
+# omitted = not reported / conflicting. prov E = read in the cited source, I = inferred (excluded from matching by default).
+disease: TTN
+gene: TTN
+cohort_age: {group: mixed, detail: "Hayes 2024: n=11, ages 5-41; Yu 2019, Oates 2018 congenital cases", prov: E}   # which age group the source MRI cohorts come from
+notes: 'Core sign: ''semitendinosus sign'' (Hayes 2024): semitendinosus scored >= 1 point above neighbouring hamstrings in 9/11, regardless of severity/age; ST also dominant in Yu, Oates, Averdunk. A pairwise
+  rule (ST > SM, ST > BF) is NOT representable in the ternary vector and is not implemented. Spared set (adductors, sartorius, gracilis) agrees across Hayes, Yu, Oates, Averdunk, Perrin. Conflicts left
+  OUT: tibialis anterior (Rees 2021 Acta Neuropathol 141:431 prominent involvement; Yu patient 1 involved; Averdunk spared), peroneals (Hayes: more than other anterior muscles; Averdunk: peroneus longus
+  spared), quadriceps (Averdunk severe; Hayes anterior mean 1.4-1.9 vs posterior 2.1-2.2), gluteus maximus, gastrocnemius (Averdunk prominent; Oates variable). Perrin 2024: heterogeneous, ''no selectively
+  affected muscles'' overall, so TTN matching should be weak support, not proof (Rees: pattern not as consistent as RYR1). Biceps femoris heads are not split in the sources: both heads set from ''hamstring/biceps
+  femoris involved''.'
+age_bands:
+  all:
+    cells:
+      semitendinosus:
+        value: 1
+        prov: E
+        source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y); Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Averdunk 2022 Neuropediatrics 53:309
+          (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y); Oates 2018 Ann Neurol 83:1105 (congenital titinopathy, MRI n=3, 3-15 y)
+        note: '''semitendinosus sign''; upper part most severe (Yu)'
+      biceps_femoris_long:
+        value: 1
+        prov: E
+        source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y); Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Oates 2018 Ann Neurol 83:1105 (congenital
+          titinopathy, MRI n=3, 3-15 y); Averdunk 2022 Neuropediatrics 53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y)
+        note: hamstring group highest overall score (Hayes); biceps femoris unsplit in sources -> both heads
+      biceps_femoris_short:
+        value: 1
+        prov: E
+        source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y); Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Oates 2018 Ann Neurol 83:1105 (congenital
+          titinopathy, MRI n=3, 3-15 y); Averdunk 2022 Neuropediatrics 53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y)
+        note: hamstring group highest overall score (Hayes); biceps femoris unsplit in sources -> both heads
+      gluteus_medius:
+        value: 1
+        prov: E
+        source: Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Oates 2018 Ann Neurol 83:1105 (congenital titinopathy, MRI n=3, 3-15 y); Perrin 2024 Int J Mol Sci 25:12994
+          (MTT-only exons, n=20)
+        note: 'gluteal involvement (Yu: gluteus medius, peripheral part, most common)'
+      soleus:
+        value: 1
+        prov: E
+        source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y); Averdunk 2022 Neuropediatrics 53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y)
+        note: soleus greatest signal increase in lower leg (Hayes); posterior compartment (Averdunk)
+      adductor_magnus:
+        value: 0
+        prov: E
+        source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y); Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Oates 2018 Ann Neurol 83:1105 (congenital
+          titinopathy, MRI n=3, 3-15 y); Averdunk 2022 Neuropediatrics 53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y)
+        note: adductors relatively spared (Hayes mean 1.0 proximal); magnus edema in one Yu patient
+      adductor_longus:
+        value: 0
+        prov: E
+        source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y); Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Oates 2018 Ann Neurol 83:1105 (congenital
+          titinopathy, MRI n=3, 3-15 y); Averdunk 2022 Neuropediatrics 53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y)
+        note: adductors relatively spared (Hayes mean 1.0 proximal); magnus edema in one Yu patient
+      sartorius:
+        value: 0
+        prov: E
+        source: Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Oates 2018 Ann Neurol 83:1105 (congenital titinopathy, MRI n=3, 3-15 y); Averdunk 2022 Neuropediatrics
+          53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y); Perrin 2024 Int J Mol Sci 25:12994 (MTT-only exons, n=20)
+        note: spared or hypertrophied (Oates)
+      gracilis:
+        value: 0
+        prov: E
+        source: Yu 2019 Ann Clin Transl Neurol 6:1311 (congenital titinopathy, n=5, thigh MRI n=4); Oates 2018 Ann Neurol 83:1105 (congenital titinopathy, MRI n=3, 3-15 y); Averdunk 2022 Neuropediatrics
+          53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y); Perrin 2024 Int J Mol Sci 25:12994 (MTT-only exons, n=20)
+        note: spared or hypertrophied (Oates)
+      extensor_digitorum_longus:
+        value: 0
+        prov: E
+        source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y)
+        note: extensor digitorum longus relatively spared
+rules:
+- id: ST_gt_SM
+  a: semitendinosus
+  op: gt
+  b: semimembranosus
+  margin: 1
+  prov: E
+  source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y); Averdunk 2022 Neuropediatrics 53:309 (TTN metatranscript-only c.39974-11T>G, MRI n=3, 6 mo-11 y)
+  text: '''semitendinosus sign'': semitendinosus at least 1 grade above semimembranosus (>= 1 point above its hamstring neighbours in 9/11, Hayes)'
+- id: ST_gt_BF
+  a: semitendinosus
+  op: gt
+  b: biceps_femoris_long
+  margin: 1
+  prov: E
+  source: Hayes 2024 J Neuromuscul Dis 11:1211 (biallelic TTN-RM, n=11, 5-41 y)
+  text: semitendinosus at least 1 grade above biceps femoris

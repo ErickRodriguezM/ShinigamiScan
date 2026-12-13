@@ -1,0 +1,50 @@
+# LAMA2: generated 2026-12-11 from public literature; edit freely. 1 = affected, 0 = relatively spared,
+# omitted = not reported / conflicting. prov E = read in the cited source, I = inferred (excluded from matching by default).
+disease: LAMA2
+gene: LAMA2
+cohort_age: {group: paediatric, detail: "Sakr 2021 is a clinical LAMA2-CMD cohort (motor milestones in months/years); MRI age range not verified", prov: I}   # which age group the source MRI cohorts come from
+notes: Ported from docs/handoff/04 section 2.5. 'Gastrocnemius' unqualified -> both heads. Whole-body findings outside the canonical thigh/leg list (neck, serratus, intercostals, rotator cuff, deltoid,
+  triceps, forearm) are not ported. 'Ankle extensors' spared is ambiguous (dorsi- vs plantar-flexors) and not ported. Liang 2017 single case (n=1) not ported.
+age_bands:
+  all:
+    cells:
+      gluteus_maximus:
+        value: 1
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: significantly more involved than controls
+      gluteus_medius:
+        value: 1
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: significantly more involved than controls
+      soleus:
+        value: 1
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: significantly more involved than controls
+      gastrocnemius_medial:
+        value: 1
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: significantly more involved than controls
+      gastrocnemius_lateral:
+        value: 1
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: significantly more involved than controls
+      gracilis:
+        value: 0
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: ''
+      sartorius:
+        value: 0
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: ''
+      semitendinosus:
+        value: 0
+        prov: E
+        source: Sakr 2021 Neuromuscul Disord (LAMA2-CMD n=10 children, whole-body), PubMed abstract
+        note: ''
